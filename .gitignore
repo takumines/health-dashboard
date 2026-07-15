@@ -1,0 +1,15 @@
+# 実装プラン(HOW)はgit管理対象外（仕様=WHATのみdocsで管理する）
+docs/superpowers/plans/
+
+# dependencies / build
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# local data
+data/
+demo-export/
+
+# env
+.env*
