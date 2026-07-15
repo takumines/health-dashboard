@@ -1,0 +1,37 @@
+# health-dashboard
+
+Apple Watchのヘルスケアデータ（睡眠・心拍・活動）を週次で振り返る自分専用ダッシュボード。
+iOSショートカットが書き出すJSONをiCloud Drive経由で取り込み、前週比サマリーとClaude APIによる行動提案を表示する。
+
+## セットアップ
+
+```bash
+mise install
+npm install
+```
+
+環境変数（`.env.local`）:
+
+| 変数 | 必須 | 説明 |
+|------|------|------|
+| `ANTHROPIC_API_KEY` | 任意 | 未設定なら提案なしの数値表示のみ |
+| `HEALTH_EXPORT_DIR` | 任意 | 既定: `~/Library/Mobile Documents/com~apple~CloudDocs/HealthExport` |
+| `DB_PATH` | 任意 | 既定: `./data/health.db` |
+| `INSIGHT_MODEL` | 任意 | 既定: `claude-sonnet-5` |
+
+iPhone側の設定は [docs/shortcut-setup.md](docs/shortcut-setup.md) を参照。
+
+## 使い方
+
+```bash
+npm run dev   # http://localhost:3000
+npm test      # ユニットテスト
+npm run seed  # デモデータ生成（HEALTH_EXPORT_DIR=demo-export DB_PATH=./data/demo.db npm run dev で確認）
+```
+
+ページを開くたびにエクスポートフォルダを自動スキャンして新規ファイルを取り込む。
+
+## ドキュメント
+
+- 仕様: `docs/superpowers/specs/2026-07-15-health-dashboard-design.md`
+- ショートカット構築: `docs/shortcut-setup.md`
