@@ -50,8 +50,8 @@ function Chart({ data, dataKey, name, color }: { data: Record<string, unknown>[]
             name={name}
             stroke={color}
             strokeWidth={2}
-            dot={false}
-            activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--card)' }}
+            dot={{ r: 3, strokeWidth: 0, fill: color }}
+            activeDot={{ r: 4.5, strokeWidth: 2, stroke: 'var(--card)' }}
           />
         </LineChart>
       </ResponsiveContainer>

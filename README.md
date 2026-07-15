@@ -31,6 +31,19 @@ npm run seed  # デモデータ生成（HEALTH_EXPORT_DIR=demo-export DB_PATH=./
 
 ページを開くたびにエクスポートフォルダを自動スキャンして新規ファイルを取り込む。
 
+## 過去データの一括取り込み
+
+ヘルスケアアプリの「すべてのヘルスケアデータを書き出す」で得た `export.xml` を日次JSONに変換してエクスポートフォルダに書き出せる。
+
+```bash
+npm run import:apple -- ~/Downloads/apple_health_export/export.xml
+# オプション: --out 出力先DIR（既定はHEALTH_EXPORT_DIR） --since YYYY-MM-DD（指定日以降のみ）
+```
+
+- 歩数はiPhone/Watchの二重計上を避けるため、ソース別日合計の最大値を採用
+- 消費カロリー・エクササイズ時間はApple集計済みのActivitySummaryを使用
+- 睡眠は起床日に紐づけ、夜ごとに就寝時間が最長のソースのみ採用（InBedは除外）
+
 ## ドキュメント
 
 - 仕様: `docs/superpowers/specs/2026-07-15-health-dashboard-design.md`
