@@ -8,22 +8,36 @@ export function InsightPanel({ result, weekStart }: { result: InsightResult; wee
       {result.error && <p className="error">{result.error}</p>}
       {result.insight ? (
         <>
-          <p>{result.insight.summary}</p>
+          <p className="insight-summary">{result.insight.summary}</p>
           {result.insight.keepDoing.length > 0 && (
             <>
               <h3>続けるとよいこと</h3>
-              <ul>{result.insight.keepDoing.map((s) => <li key={s}>{s}</li>)}</ul>
+              <ul>
+                {result.insight.keepDoing.map((s) => (
+                  <li key={s}>
+                    <span className="li-mark keep">✓</span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
             </>
           )}
           {result.insight.stopDoing.length > 0 && (
             <>
               <h3>やめる・変えるとよいこと</h3>
-              <ul>{result.insight.stopDoing.map((s) => <li key={s}>{s}</li>)}</ul>
+              <ul>
+                {result.insight.stopDoing.map((s) => (
+                  <li key={s}>
+                    <span className="li-mark stop">−</span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
             </>
           )}
         </>
       ) : (
-        !result.error && <p>まだ提案がありません。</p>
+        !result.error && <p className="insight-summary">まだ提案がありません。</p>
       )}
       <RegenerateButton weekStart={weekStart} />
       <p className="disclaimer">

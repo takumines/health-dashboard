@@ -5,6 +5,18 @@ const ARROW = { up: '↑', down: '↓', flat: '→' } as const;
 
 const CUMULATIVE_KEYS: ReadonlySet<MetricKey> = new Set(['totalExerciseMinutes', 'totalActiveEnergyKcal', 'workoutCount']);
 
+// メトリクスの所属領域ごとのアクセントカラー（globals.cssのCSS変数と対応）
+const ACCENT: Record<MetricKey, string> = {
+  avgSleepMinutes: 'var(--c-sleep)',
+  avgRestingHeartRate: 'var(--c-heart)',
+  avgHrvMs: 'var(--c-hrv)',
+  avgRespiratoryRate: 'var(--c-hrv)',
+  avgSteps: 'var(--c-activity)',
+  totalExerciseMinutes: 'var(--c-activity)',
+  totalActiveEnergyKcal: 'var(--c-activity)',
+  workoutCount: 'var(--c-activity)',
+};
+
 export function SummaryCards({
   comparison,
   title,
@@ -24,8 +36,15 @@ export function SummaryCards({
           const suppressDiff = inProgress && CUMULATIVE_KEYS.has(key);
           return (
             <div className="card" key={key}>
-              <div className="card-label">{label}</div>
-              <div className="card-value">{m.current === null ? 'データなし' : format(m.current)}</div>
+              <div className="card-label">
+                <span className="dot" style={{ background: ACCENT[key] }} />
+                {label}
+              </div>
+              {m.current === null ? (
+                <div className="card-value empty">データなし</div>
+              ) : (
+                <div className="card-value">{format(m.current)}</div>
+              )}
               <div className="card-diff">
                 {suppressDiff
                   ? '集計中'
