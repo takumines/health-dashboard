@@ -7,8 +7,10 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { AppleExportAggregator, dailyToExportJson } from '../src/lib/apple-export';
 import { getExportDir } from '../src/lib/config';
+import { loadDotEnv } from '../src/lib/env';
 
 async function main() {
+  loadDotEnv();
   const args = process.argv.slice(2);
   const positional = args.filter((a) => !a.startsWith('--'));
   const opt = (name: string): string | undefined => {

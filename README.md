@@ -8,9 +8,10 @@ iOSショートカットが書き出すJSONをiCloud Drive経由で取り込み�
 ```bash
 mise install
 npm install
+cp .env.example .env  # 環境変数を設定
 ```
 
-環境変数（`.env.local`）:
+環境変数（`.env` で管理。Next.js本体もスクリプトも自動で読み込む）:
 
 | 変数 | 必須 | 説明 |
 |------|------|------|
