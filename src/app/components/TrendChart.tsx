@@ -23,7 +23,7 @@ function Chart({ data, dataKey, name, color }: { data: Record<string, unknown>[]
           <XAxis dataKey="week" fontSize={12} />
           <YAxis fontSize={12} />
           <Tooltip />
-          <Line type="monotone" dataKey={dataKey} name={name} stroke={color} connectNulls />
+          <Line type="monotone" dataKey={dataKey} name={name} stroke={color} />
         </LineChart>
       </ResponsiveContainer>
     </div>

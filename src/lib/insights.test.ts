@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createDb } from '@/db/client';
 import { aggregateWeek, compareWeeks } from './metrics';
-import { buildInsightPrompt, getOrGenerateInsight, type GenerateFn } from './insights';
+import { buildInsightPrompt, getOrGenerateInsight, parseInsightPayload, type GenerateFn } from './insights';
 
 const cur = aggregateWeek('2026-07-06', [{ date: '2026-07-06', steps: 9000, sleepTotalMinutes: 400 }]);
 const prev = aggregateWeek('2026-06-29', [{ date: '2026-06-29', steps: 8000, sleepTotalMinutes: 380 }]);
@@ -18,6 +18,23 @@ describe('buildInsightPrompt', () => {
     expect(prompt).toContain('"weekStart": "2026-07-06"');
     expect(prompt).toContain('医学的な診断');
     expect(prompt).toContain('record_insight');
+  });
+});
+
+describe('parseInsightPayload', () => {
+  it('正しい形状ならInsightPayloadを返す', () => {
+    const payload = parseInsightPayload({ summary: 'まとめ', keepDoing: ['散歩'], stopDoing: [] });
+    expect(payload).toEqual({ summary: 'まとめ', keepDoing: ['散歩'], stopDoing: [] });
+  });
+
+  it('summaryが無い/空ならthrow', () => {
+    expect(() => parseInsightPayload({ keepDoing: [], stopDoing: [] })).toThrow();
+    expect(() => parseInsightPayload({ summary: '', keepDoing: [], stopDoing: [] })).toThrow();
+  });
+
+  it('keepDoing/stopDoingが配列でない・非文字列要素を含むならthrow', () => {
+    expect(() => parseInsightPayload({ summary: 'a', keepDoing: 'x', stopDoing: [] })).toThrow();
+    expect(() => parseInsightPayload({ summary: 'a', keepDoing: [1], stopDoing: [] })).toThrow();
   });
 });
 

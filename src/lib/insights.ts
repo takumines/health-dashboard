@@ -44,19 +44,41 @@ const INSIGHT_TOOL = {
   },
 };
 
+export function parseInsightPayload(input: unknown): InsightPayload {
+  if (typeof input !== 'object' || input === null) {
+    throw new Error('モデル応答の形式が不正です: オブジェクトではありません');
+  }
+  const obj = input as Record<string, unknown>;
+
+  if (typeof obj.summary !== 'string' || obj.summary.length === 0) {
+    throw new Error('モデル応答の形式が不正です: summaryが空または文字列ではありません');
+  }
+
+  const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+  if (!isStringArray(obj.keepDoing)) {
+    throw new Error('モデル応答の形式が不正です: keepDoingが文字列配列ではありません');
+  }
+  if (!isStringArray(obj.stopDoing)) {
+    throw new Error('モデル応答の形式が不正です: stopDoingが文字列配列ではありません');
+  }
+
+  return { summary: obj.summary, keepDoing: obj.keepDoing, stopDoing: obj.stopDoing };
+}
+
 export const callClaude: GenerateFn = async (prompt) => {
   const model = process.env.INSIGHT_MODEL ?? 'claude-sonnet-5';
   const client = new Anthropic();
   const res = await client.messages.create({
     model,
-    max_tokens: 1024,
+    max_tokens: 4096,
     tools: [INSIGHT_TOOL],
     tool_choice: { type: 'tool', name: 'record_insight' },
     messages: [{ role: 'user', content: prompt }],
   });
   const block = res.content.find((b) => b.type === 'tool_use');
   if (!block || block.type !== 'tool_use') throw new Error('モデルからtool_use応答が得られませんでした');
-  return { payload: block.input as InsightPayload, model };
+  return { payload: parseInsightPayload(block.input), model };
 };
 
 type InsightRow = typeof weeklyInsights.$inferSelect;
